@@ -215,9 +215,9 @@
         <h3 data-focus>Claim your free class</h3><p class="sub">Tell us who's training. Next, you'll pick a real class time.</p>
         <span class="lab">Who is the class for?</span>
         <div class="optlist">
-          ${optRow("radio", "who", "ADULT", S.who === "ADULT", "Adult")}
-          ${optRow("radio", "who", "TEEN", S.who === "TEEN", "Teen")}
-          ${optRow("radio", "who", "CHILD", S.who === "CHILD", "Child")}
+          ${optRow("radio", "who", "ADULT", S.who === "ADULT", "Adult", "18 and up")}
+          ${optRow("radio", "who", "TEEN", S.who === "TEEN", "Teen", `${S.kidsMax + 1} to 17`)}
+          ${optRow("radio", "who", "CHILD", S.who === "CHILD", "Child", `${S.kidsMax} and under`)}
         </div>
         <div class="fgrid" style="margin-top:12px">
           ${field("fn", kid() ? "Your first name" : "First name", "text", S.fn, 'autocomplete="given-name"')}
