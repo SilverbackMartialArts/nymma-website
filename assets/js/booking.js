@@ -59,7 +59,9 @@
     if (path === "/api/public/trial/start") return [200, { ok: true }];
     if (path === "/api/public/trial") {
       const c = ((clsCache.d && clsCache.d.classes) || []).find((x) => x.id === (body || {}).session_id) || {};
-      return [200, { ok: true, status: "BOOKED", class_name: c.name, when: c.date_label + " at " + c.time_label, confirmation_email: "DEMO" }];
+      return [200, { ok: true, status: "BOOKED", class_name: c.name, when: c.date_label + " at " + c.time_label, confirmation_email: "DEMO",
+        invite: CFG.friendOffer ? { reward: "$" + CFG.friendOffer, friend: "up to $" + CFG.friendOffer, link: "https://book.nymma.ca/trial?friend=demo",
+          terms: "$" + CFG.friendOfferMtm + " off month to month, $" + CFG.friendOffer3m + " off on a 3-month commitment, $" + CFG.friendOffer + " off on 6 months or more" } : null }];
     }
     if (path === "/api/public/inquiry") return [200, { ok: true, thank_you: "We've got your question and will get back to you shortly." }];
     return [404, { ok: false, error: "Not available in demo mode." }];
@@ -340,6 +342,30 @@
     }
 
     /* ----- done ----- */
+    /* ----- bring a friend: the CRM sends d.invite with their own link (or who invited them) while the offer is on ----- */
+    const inviteText = (i) => `I just booked a free class at Silverback North York MMA. Come try it with me - your first class is free, and you get ${i.friend} off your first month if you join. Book here: ${i.link}`;
+    function inviteBox(i) {
+      if (!i || CFG.friendOffer === 0) return "";
+      if (i.invited_by) return `<div class="duo-box"><b>You get ${esc(i.friend)} off</b><p>Off your first month when you join a membership, because ${esc(i.invited_by)} invited you.</p><small>${esc(i.terms || "")}. Before tax. Memberships only, not drop-ins or class passes.</small></div>`;
+      return `<div class="duo-box"><b>Bring a friend. Get ${esc(i.reward)} off.</b>
+        <p>Send them your link. Their first class is free, and they get ${esc(i.friend)} off their first month. You get ${esc(i.reward)} off for every friend who joins.</p>
+        <div class="duo-btns"><button type="button" class="duo-btn main" data-act="invite">Share with a friend</button><a class="duo-btn" href="${esc("sms:?&body=" + encodeURIComponent(inviteText(i)))}" data-track="friend_text">Text it</a><button type="button" class="duo-btn" data-act="copyinvite">Copy link</button></div>
+        <p class="duo-msg" data-invite-msg aria-live="polite"></p>
+        <small>Your friend: ${esc(i.terms || "")}. All before tax. You need a membership too. Memberships only, not drop-ins or class passes. Your friend must be new to Silverback.</small></div>`;
+    }
+    async function copyInvite() {
+      const i = S.result && S.result.invite, msg = $("[data-invite-msg]", body); if (!i || !msg) return;
+      track("friend_copy");
+      try { await navigator.clipboard.writeText(i.link); msg.textContent = "Link copied. Paste it into any message."; }
+      catch (e) { msg.textContent = "Copy this link: " + i.link; }
+    }
+    async function shareInvite() {
+      const i = S.result && S.result.invite; if (!i) return;
+      track("friend_share");
+      if (navigator.share) { try { await navigator.share({ text: inviteText(i) }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+      copyInvite();
+    }
+
     function draw4() {
       const d = S.result, c = S.picked, wait = d.status === "WAITLIST";
       const mailed = d.confirmation_email === "SENT";
@@ -358,6 +384,7 @@
           <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("44 Prince Andrew Pl, North York, ON M3C 2H4")}" target="_blank" rel="noopener">Get directions</a>
           <button class="btn btn-ghost btn-sm" data-act="again">Book another person</button>
         </div>
+        ${inviteBox(d.invite)}
         <div class="member-tease">Already know you want in? ${document.getElementById("pricing") ? `<a href="#pricing" data-join="${kid() ? "kids" : "allaccess"}" data-track="join_done">Join online</a> or <a href="#pricing">see membership pricing</a>` : `<a href="index.html#pricing">See membership pricing</a>`}.</div>
       </div>`, true);
     }
@@ -437,6 +464,8 @@
       else if (a === "book") book();
       else if (a === "send") send();
       else if (a === "ics") { const c = S.picked; if (c) downloadIcs(c); }
+      else if (a === "invite") shareInvite();
+      else if (a === "copyinvite") copyInvite();
       else if (a === "again") { Object.assign(S, { step: 1, who: "ADULT", cn: "", ca: "", pick: null, goals: [], exp: "", err: "", errs: {}, result: null, day: null }); draw1(); bring(); }
       else if (a === "retry") start();
       else if (a === "tobook") { openMode("book"); }

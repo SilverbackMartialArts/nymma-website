@@ -62,6 +62,12 @@ window.SILVERBACK = {
   // and add  promo: { "3m": 160 }  to the plan in "plans" above (it must match the sales knowledge base). It switches off by itself after "ends".
   promo: null,
 
+  // Bring a friend: the person who invites gets friendOffer off for every friend who joins; the friend gets a one-time discount on their first
+  // month, by plan. The CRM does the money (Compliance page -> Referral credit must be on, with the same amount). friendOffer 0 hides it.
+  friendOffer: 50,     // the inviter, per friend; also the friend's discount on 6 months or more
+  friendOffer3m: 25,   // the friend, 3-month commitment
+  friendOfferMtm: 15,  // the friend, month to month
+
   // Weekly adult + kids timetable. Keep in sync with the CRM schedule.
   // level: "beginner" (great first class) | "all" | "experienced"
   schedule: [

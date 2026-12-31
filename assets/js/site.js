@@ -132,6 +132,20 @@
   /* ---------- pricing (plans in config.js), shared with the online join portal (join.js) ---------- */
   var PLANS = Array.isArray(CFG.plans) ? CFG.plans : [];
   var planOf = function (key) { return PLANS.filter(function (p) { return p.key === key; })[0] || null; };
+  /* ---------- bring a friend (config.js friendOffer; a running promo keeps the top bar) ---------- */
+  var friendOff = +CFG.friendOffer || 0, friendMtm = +CFG.friendOfferMtm || friendOff, friendMid = +CFG.friendOffer3m || friendOff;
+  $$("[data-friend-offer]").forEach(function (el) { el.hidden = !friendOff; });
+  $$("[data-friend-amt]").forEach(function (el) { el.textContent = "$" + friendOff; });
+  $$("[data-friend-mtm]").forEach(function (el) { el.textContent = "$" + friendMtm; });
+  $$("[data-friend-3m]").forEach(function (el) { el.textContent = "$" + friendMid; });
+  if (friendOff && !promoOn && document.getElementById("friends")) {
+    var fbar = $("#promoBar"), ftxt = $("#promoText"), flink = fbar && fbar.querySelector("a");
+    if (ftxt && flink) {
+      ftxt.textContent = "Bring a friend: you get $" + friendOff + " off, they get up to $" + friendOff + " off.";
+      flink.textContent = "How it works"; flink.setAttribute("href", "#friends"); flink.setAttribute("data-track", "friend_bar");
+      fbar.hidden = false;
+    }
+  }
   var promoFor = function (p, term) { return promoOn && p && p.promo && p.promo[term] ? +p.promo[term] : 0; };
   // monthly price before tax for a plan + commitment ("mtm" | "3m" | "12m"), with the current promo applied
   function monthly(key, term) { var p = planOf(key); if (!p) return 0; return promoFor(p, term) || +p[term] || +p["3m"] || 0; }

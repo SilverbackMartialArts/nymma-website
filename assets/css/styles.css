@@ -155,6 +155,34 @@ p{margin:0 0 1em}
 .proof b span{color:inherit;font-size:inherit}
 @media(max-width:760px){.proof .wrap{grid-template-columns:1fr 1fr}.proof .wrap>div:nth-child(3){border-left:0}.proof .wrap>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.proof b{font-size:1.6rem}}
 
+/* ============ bring a friend: home page band + the box after booking ============ */
+.duo{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.duo{grid-template-columns:1fr}}
+.duo h2 em{font-style:normal;color:var(--red)}
+.duo-steps{list-style:none;margin:24px 0 0;padding:0;counter-reset:d;display:grid;gap:14px}
+.duo-steps li{counter-increment:d;display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:center;font-weight:600;color:var(--ink2)}
+.duo-steps li::before{content:counter(d);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:800 1.1rem/1 var(--head)}
+.duo-fine{color:var(--muted);font-size:.86rem;margin:16px 0 0;max-width:56ch}
+.duo-fine a{color:var(--ink);font-weight:700}
+.duo-passes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.duo-pass{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--red);text-align:center;padding:22px 12px 24px}
+.duo-pass span{display:block;font:700 .74rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-height:2.7em;display:flex;align-items:center;justify-content:center;line-height:1.3;padding-bottom:12px;border-bottom:2px dashed var(--line2)}
+.duo-cap{grid-column:1/-1;margin:0;text-align:center;font:700 .8rem/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.duo-pass.best{background:var(--ink)}.duo-pass.best span{color:#dbe2ef;border-bottom-color:rgba(255,255,255,.35)}.duo-pass.best b{color:#fff}.duo-pass.best small{color:#ffd166}
+.duo-pass b{display:block;font:800 clamp(2.8rem,6vw,4.4rem)/1 var(--head);color:var(--ink);margin:18px 0 6px}
+.duo-pass small{display:block;font:700 .9rem/1.3 var(--body);color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:420px){.duo-passes{gap:8px}.duo-pass{box-shadow:4px 4px 0 var(--red);padding:14px 5px 16px;border-radius:14px}.duo-pass span{font-size:.66rem;letter-spacing:.02em}.duo-pass small{font-size:.74rem;letter-spacing:.02em}}
+.duo-box{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px;margin:16px 0 4px;text-align:left}
+.duo-box b{display:block;font:800 1.45rem/1.15 var(--head);text-transform:uppercase}
+.duo-box p{margin:8px 0 0;font-size:.95rem;color:#dbe2ef}
+.duo-box small{display:block;margin-top:10px;font-size:.76rem;line-height:1.45;color:#aab6cc}
+.duo-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.duo-btn{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;padding:12px 10px;border:1.5px solid rgba(255,255,255,.5);border-radius:var(--radius-sm);background:transparent;color:#fff;font:700 .95rem/1.2 var(--body);text-decoration:none;cursor:pointer}
+.duo-btn.main{background:var(--red);border-color:var(--red)}
+.duo-msg:empty{display:none}
+.duo-msg{word-break:break-all}
+[data-friend-offer][hidden]{display:none!important}
+
 /* ============ offer (free trial pass + how it works) ============ */
 .offer{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 @media(max-width:900px){.offer{grid-template-columns:1fr}}
