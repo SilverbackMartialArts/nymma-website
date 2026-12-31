@@ -141,7 +141,7 @@
   if (friendOff && !promoOn && document.getElementById("friends")) {
     var fbar = $("#promoBar"), ftxt = $("#promoText"), flink = fbar && fbar.querySelector("a");
     if (ftxt && flink) {
-      ftxt.textContent = "Bring a friend: you get $" + friendOff + " off, they get up to $" + friendOff + " off.";
+      ftxt.textContent = "Bring a friend. You both save.";
       flink.textContent = "How it works"; flink.setAttribute("href", "#friends"); flink.setAttribute("data-track", "friend_bar");
       fbar.hidden = false;
     }

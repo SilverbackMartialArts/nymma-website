@@ -347,8 +347,8 @@
     function inviteBox(i) {
       if (!i || CFG.friendOffer === 0) return "";
       if (i.invited_by) return `<div class="duo-box"><b>You get ${esc(i.friend)} off</b><p>Off your first month when you join a membership, because ${esc(i.invited_by)} invited you.</p><small>${esc(i.terms || "")}. Before tax. Memberships only, not drop-ins or class passes.</small></div>`;
-      return `<div class="duo-box"><b>Bring a friend. Get ${esc(i.reward)} off.</b>
-        <p>Send them your link. Their first class is free, and they get ${esc(i.friend)} off their first month. You get ${esc(i.reward)} off for every friend who joins.</p>
+      return `<div class="duo-box"><b>Bring a friend. You both save.</b>
+        <p>Send them your link. Their first class is free. For every friend who joins, you get ${esc(i.reward)} toward your next payment. They get a deal on their first month too.</p>
         <div class="duo-btns"><button type="button" class="duo-btn main" data-act="invite">Share with a friend</button><a class="duo-btn" href="${esc("sms:?&body=" + encodeURIComponent(inviteText(i)))}" data-track="friend_text">Text it</a><button type="button" class="duo-btn" data-act="copyinvite">Copy link</button></div>
         <p class="duo-msg" data-invite-msg aria-live="polite"></p>
         <small>Your friend: ${esc(i.terms || "")}. All before tax. You need a membership too. Memberships only, not drop-ins or class passes. Your friend must be new to Silverback.</small></div>`;
