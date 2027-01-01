@@ -58,7 +58,8 @@ p{margin:0 0 1em}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
 
 /* promo bar */
-.promo-bar{background:var(--gold);color:#241a00;text-align:center;padding:9px 16px;font-size:.92rem;font-weight:600}
+.promo-bar{background:#000;color:#fff;text-align:center;padding:7px 16px;font-size:.95rem;font-weight:700;border-bottom:1px solid #23262e}
+.promo-bar b{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:1px 10px 2px;margin:0 6px 0 2px;font-weight:800;font-size:1.05em}
 .promo-bar a{text-decoration:underline;text-underline-offset:3px}
 .promo-bar[hidden]{display:none}
 
